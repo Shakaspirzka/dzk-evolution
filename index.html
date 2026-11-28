@@ -36,4 +36,11 @@
 <script>
 (()=>{'use strict';const gate=document.getElementById('entrance'),site=document.getElementById('site'),form=document.getElementById('riddle'),answer=document.getElementById('answer'),hint=document.getElementById('hint'),welcome=document.getElementById('welcome'),terminal=document.getElementById('terminal');const lines=['The Matrix has you...','Follow the white rabbit.','Knock, Knock, ...'];const key='dzk-riddle-solved';const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let generation=0;const read=()=>{try{return sessionStorage.getItem(key)==='yes'}catch{return false}};const save=()=>{try{sessionStorage.setItem(key,'yes')}catch{}};const clear=()=>{try{sessionStorage.removeItem(key)}catch{}};const sleep=ms=>new Promise(r=>setTimeout(r,ms));function showSite(focus=false){gate.hidden=true;site.hidden=false;site.classList.add('reveal');if(focus)document.getElementById('home-title').focus({preventScroll:true});window.scrollTo(0,0)}async function start(){const run=++generation;site.hidden=true;gate.hidden=false;welcome.hidden=true;terminal.hidden=false;form.hidden=true;hint.textContent='';answer.value='';lines.forEach((_,i)=>document.getElementById('line'+i).textContent='');for(let i=0;i<lines.length;i++){const node=document.getElementById('line'+i);if(reduced){node.textContent=lines[i];continue}for(const ch of lines[i]){if(run!==generation)return;node.textContent+=ch;await sleep(35)}await sleep(220)}if(run!==generation)return;form.hidden=false}form.addEventListener('submit',async e=>{e.preventDefault();if(answer.value.trim().toLowerCase().replace(/0/g,'o')!=='neo'){hint.textContent='The answer is out there, waiting for you.';answer.select();return}save();form.hidden=true;terminal.hidden=true;welcome.hidden=false;await sleep(reduced?0:1050);showSite(true)});document.getElementById('reset').addEventListener('click',()=>{clear();window.scrollTo(0,0);start()});if(read())showSite();else start();})();
 </script>
+  
+<script>
+  window.va = window.va || function () {
+    (window.vaq = window.vaq || []).push(arguments);
+  };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body></html>

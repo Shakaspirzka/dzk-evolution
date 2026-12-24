@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/rcc.html",
+      "destination": "/romom.html",
+      "permanent": true
+    },
+    {
+      "source": "/rcc",
+      "destination": "/romom.html",
+      "permanent": true
+    }
+  ]
+}

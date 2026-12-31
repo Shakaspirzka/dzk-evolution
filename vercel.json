@@ -24,6 +24,26 @@
       "source": "/metoda-dzk-en.html",
       "destination": "/romom-en.html",
       "permanent": true
+    },
+    {
+      "source": "/consultare",
+      "destination": "https://multzu.ro/consultare",
+      "permanent": true
+    },
+    {
+      "source": "/sprijin",
+      "destination": "https://multzu.ro/sprijin",
+      "permanent": true
+    },
+    {
+      "source": "/hall-of-fame-bacau",
+      "destination": "https://multzu.ro/hall-of-fame-bacau",
+      "permanent": true
+    },
+    {
+      "source": "/metoda-danzka",
+      "destination": "/romom.html",
+      "permanent": true
     }
   ]
 }

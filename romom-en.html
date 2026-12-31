@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>DZK-ROMOm — The DZK Method, definition and decision rule | MULTZU.COM</title>
+<meta name="description" content="Academic documentation of DZK-ROMOm: the DZK Method, formal specification, WIN–WIN–WIN, anti-antifragility, the Little Owl Theorem, the Conductor Theorem and the Raup-inspired 3D experiment."><meta name="robots" content="index, follow, max-snippet:-1">
+<link rel="canonical" href="https://www.multzu.com/romom-en.html">
+<link rel="alternate" hreflang="ro" href="https://www.multzu.com/romom.html">
+<link rel="alternate" hreflang="en" href="https://www.multzu.com/romom-en.html">
+<link rel="alternate" hreflang="x-default" href="https://www.multzu.com/romom.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta property="og:type" content="article"><meta property="og:title" content="DZK-ROMOm — The DZK Method | MULTZU.COM"><meta property="og:description" content="Academic documentation of DZK-ROMOm: the DZK Method, formal specification, WIN–WIN–WIN, maximin, minimax regret, Over-Observer, contributions, anti-antifragility and related research."><meta property="og:url" content="https://www.multzu.com/romom-en.html">
+<style>
+:root{color-scheme:dark;--bg:#080808;--panel:#11100e;--ink:#f2efe8;--gold:#e5bf73;--muted:#b4ad9e;--line:#473b27;--red:#f18888;--green:#81dba4;--blue:#8ebdf5}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Georgia,'Times New Roman',serif}a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}button,input,select{font:inherit;color:inherit}button{cursor:pointer}button,input,select{border:1px solid #6b5738;border-radius:4px;background:#14120f;padding:.52rem .7rem}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:hover{border-color:var(--gold)}[hidden]{display:none!important}.sans,.eyebrow,.status,.controls,.language-switch,.site-nav,.quick-nav,.small,.lab-note,.gate-feedback,th{font-family:system-ui,sans-serif}.eyebrow{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0}.small,.lab-note{font-size:.85rem;color:var(--muted);line-height:1.55}.gate{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px 18px}.gate-inner{width:min(100%,520px);text-align:center}.gate-title{font-size:clamp(1.7rem,5vw,2.4rem);letter-spacing:.025em;line-height:1.2;margin:1.2rem 0 1.65rem}.gold{color:var(--gold)}.riddle{font-size:clamp(1.05rem,3.8vw,1.3rem);line-height:1.65;margin:0 auto 1.5rem}.riddle p{margin:.45rem 0}.riddle .question{margin:1.8rem 0 1.25rem}.gate-form{max-width:330px;margin:auto;display:grid;gap:8px}.gate-form input{text-align:center;width:100%;padding:.7rem}.gate-form button,.primary{background:var(--gold);color:#110e08;border-color:var(--gold);font:600 .9rem/1.3 system-ui,sans-serif;padding:.75rem 1rem}.gate-feedback{color:var(--gold);min-height:1.5rem;margin:.5rem 0;font-size:.84rem}.gate-back{font:.8rem system-ui,sans-serif}.shell{max-width:1120px;padding:24px 40px 50px;margin:auto}.site-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:18px;font-size:.82rem}.site-nav .brand{font:bold 1.3rem Georgia,serif;letter-spacing:.13em}.site-links{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.language-switch{display:flex;gap:4px}.language-switch a{border:1px solid #6b5738;border-radius:4px;font:600 .75rem system-ui;padding:.45rem .65rem;color:var(--gold)}.language-switch a[aria-current="page"]{background:var(--gold);color:#080808}.hero{display:grid;grid-template-columns:1fr;gap:0;align-items:center;padding:54px 0 32px}.hero h1 sub{font-size:.58em;vertical-align:-.16em;line-height:0}.hero h1{font-size:clamp(2.3rem,6.1vw,4.7rem);line-height:1.04;font-weight:400;margin:.35rem 0 .75rem;letter-spacing:-.04em}.hero h2{font-size:clamp(1.25rem,3vw,2rem);font-weight:400;margin:0 0 1rem;color:#ddcba8;line-height:1.25}.hero img{width:100%;height:auto;max-height:390px;object-fit:contain;display:block;border:1px solid var(--line)}.hero .lead{max-width:620px;font-size:1.12rem;color:#dfd7c8}.quote{border-left:2px solid var(--gold);padding-left:1rem;margin:1.3rem 0;font-size:1.25rem;font-style:italic;color:#ead8b2}.quick-nav{display:flex;flex-wrap:wrap;gap:10px 24px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:.82rem}.reading{margin:42px 0;max-width:850px}.reading h2,.lab h2,.films h2{font-weight:400;font-size:clamp(1.65rem,3.8vw,2.25rem);line-height:1.2;margin:0 0 1rem}.reading h3{font-size:1.2rem;margin:.5rem 0}.reading p{margin:.65rem 0 1rem}.perspectives-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:1.3rem 0}.perspectives-grid>div{border:1px solid var(--line);padding:14px;border-top:3px solid var(--c)}.perspectives-grid h3{color:var(--c);margin:0;font:600 .92rem system-ui,sans-serif}.perspectives-grid p{font-size:.94rem;margin:.5rem 0 0}.formula-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1.4rem 0}.formula-box{background:var(--panel);border:1px solid var(--line);padding:18px}.formula{font-size:clamp(1rem,3.3vw,1.35rem);color:var(--gold);line-height:1.4;overflow-wrap:anywhere;display:block;margin:.5rem 0}.formula-box p{font-size:.94rem;margin:0}.steps{list-style:none;padding:0;display:grid;gap:12px;counter-reset:step}.steps li{counter-increment:step;position:relative;padding:0 0 14px 48px;border-bottom:1px solid #2e281d}.steps li:before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:.1rem;color:var(--gold);font:600 .83rem system-ui}.steps h3{margin:0 0 .35rem;font-family:Georgia,serif}.steps p{margin:0}.film-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.film{display:flex;align-items:center;gap:16px;border:1px solid var(--line);padding:14px;color:var(--ink)}.film img{width:82px;height:auto;object-fit:contain;flex:0 0 auto}.film strong{font-weight:400;display:block;font-size:1.12rem}.film span{display:block;color:var(--gold);font:.8rem system-ui}.films{margin:42px 0}.footer{border-top:1px solid var(--line);padding-top:24px;color:var(--muted);font-size:.88rem}.footer p{margin:.3rem 0}
+@media(max-width:700px){.shell{padding:18px 18px 36px}.hero{grid-template-columns:1fr;gap:18px;padding:32px 0 22px}.hero img{max-height:300px;width:auto;max-width:100%;margin:auto}.site-nav{align-items:flex-start}.site-links{gap:10px;justify-content:flex-end}.site-nav .brand{font-size:1.1rem}.perspectives-grid,.formula-grid,.film-grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.matrix th,.matrix td{padding:9px 5px}.reading,.lab,.films{margin:30px 0}.gate-inner .eyebrow{font-size:.7rem}.riddle .question{margin-top:1.3rem}.lab{padding:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{body{background:white;color:#111}.gate,.site-nav,.quick-nav,.controls{display:none!important}.lab,.formula-box{background:white}.shell{max-width:none;padding:0}.reading h2,.formula,.hero h2,.gold,.small,.lab-note{color:#222}}
+
+.journey{margin:38px 0 46px}.journey h2,.experiment-heading{font-size:clamp(1.75rem,4vw,2.4rem);font-weight:400;line-height:1.2}.journey-card{margin:25px 0 45px;padding-bottom:30px;border-bottom:1px solid var(--line)}.journey-copy{max-width:780px}.journey-copy h3{margin:.5rem 0 1rem;font:normal clamp(1.5rem,3vw,2rem)/1.2 Georgia,serif;color:#e8d4a9}.journey-copy p{margin:.65rem 0 1.1rem}.chapter-ref{font:600 .75rem system-ui;letter-spacing:.07em;color:var(--gold)}.experiment{margin:20px 0;border:1px solid #665331;background:#0f0f0e;padding:clamp(14px,2.5vw,25px)}.experiment h4{font:normal 1.45rem/1.3 Georgia,serif;margin:0 0 .45rem;color:var(--gold)}.experiment .hint{color:var(--muted);font: .85rem/1.55 system-ui;margin:.45rem 0 1.05rem}.experiment .stage{display:block;width:100%;aspect-ratio:2/1;background:#080808;border:1px solid #3b3223;border-radius:4px;object-fit:contain;touch-action:pan-y}.shell-stage{aspect-ratio:1.75/1!important;touch-action:pan-y}.experiment .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:.9rem 0}.experiment .controls button{font:600 .8rem/1.35 system-ui;color:var(--gold)}.experiment .controls button[aria-pressed=true]{background:#e5bf73;color:#130f08;border-color:#e5bf73}.experiment .controls button:disabled{opacity:.5;cursor:default}.experiment .outcome{padding:12px 14px;border-left:2px solid var(--gold);background:#19150e;color:#ead8b2;font: .9rem/1.5 system-ui;margin:.85rem 0 0;min-height:44px}.axis-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.axis{border:1px solid #3e3524;padding:12px;background:#13120f}.axis label{display:block;color:var(--muted);font:600 .73rem/1.4 system-ui;letter-spacing:.04em}.axis .axis-letter{font:bold 1.6rem/1 Georgia;color:var(--gold);margin-right:5px}.axis output{color:var(--ink);font:600 .95rem system-ui;float:right}.axis input[type=range]{accent-color:var(--gold);width:100%;margin:12px 0 0;padding:0;border:0;background:transparent}.experiment-link{display:inline-block;font:600 .8rem system-ui;color:var(--gold);padding:.45rem 0}.experiment .caption{font:.77rem/1.55 system-ui;color:var(--muted);margin:8px 0 0}.signal-list{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:16px 0}.signal-item{min-width:0;min-height:100px;border:1px solid #383125;padding:8px 2px;display:grid;place-items:center;align-content:center;gap:6px;opacity:.5;transition:opacity .2s,border .2s}.signal-item.accepted{opacity:1;border-color:#d6ae5b;background:#282010}.signal-item .mark{width:37px;height:37px;background:var(--tone);border:1px solid #b9a875;border-radius:50%;box-shadow:inset 4px 3px 6px #ffffff38,inset -4px -4px 8px #0006}.signal-item .mark.square{border-radius:8px}.signal-item .mark.oval{width:27px;height:42px;border-radius:55%}.signal-item .mark.triangle{clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:0}.signal-item .mark.walnut{background:repeating-radial-gradient(ellipse at 38% 30%,#0002 0 2px,transparent 3px 8px),var(--tone);border-radius:45% 45% 42% 42%;border:1px solid #b6a879}.signal-item .mark.walnut.square{border-radius:11px}.signal-item .mark.walnut.oval{border-radius:55%}.signal-item small{font:.72rem system-ui;text-align:center;line-height:1.2;color:var(--muted)}.signal-item .state{color:var(--gold);font:.7rem system-ui}.vessel-stage{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:16%;height:230px;border:1px solid #3c3323;background:#080808;padding:24px 12%;overflow:hidden}.vessel{position:relative;height:100%;border:2px solid #95815e;border-top:0;border-radius:0 0 5px 5px;flex:1;overflow:hidden}.vessel.wide{flex:2}.water{position:absolute;bottom:0;left:0;right:0;height:30%;background:linear-gradient(0deg,#553b16,#bb923d);border-top:2px solid #f5d686;transition:height .65s ease}.vessel-level{position:absolute;top:8%;width:100%;text-align:center;font:600 .83rem system-ui;text-shadow:0 0 6px #000}.vessel-channel{position:absolute;height:12px;width:35%;bottom:22px;left:28%;border:2px solid #95815e;background:#1a1711}.vessel-channel.open{background:#bb923d}.vessel-channel:after{content:'';position:absolute;left:50%;top:-5px;height:18px;width:10px;transform:translateX(-50%);background:#1b1712;border:1px solid #95815e}.vessel-channel.open:after{background:#bb923d}.vessel-inputs{grid-template-columns:1fr 1fr}.note-line{color:var(--muted);font: .78rem/1.4 system-ui}.steps li:before{font-variant-numeric:tabular-nums}.origin-quote{font-size:1.15rem;font-style:italic;color:#e4d3ae;border-left:2px solid var(--gold);padding:4px 14px;margin:1.25rem 0}
+@media(max-width:700px){.axis-controls{grid-template-columns:1fr}.vessel-inputs{grid-template-columns:1fr 1fr}.signal-list{grid-template-columns:repeat(3,1fr)}.experiment .stage{aspect-ratio:1.5/1}.shell-stage{aspect-ratio:1.35/1!important}.vessel-stage{height:200px;padding-left:9%;padding-right:9%}.journey-card{margin:20px 0 32px}.experiment{padding:12px}.axis{padding:10px}}@media(prefers-reduced-motion:reduce){.water,.signal-item{transition:none}}
+#definition .model-terms{margin:1rem 0 1.5rem}#definition .model-terms dt{color:var(--gold);font:500 1rem/1.4 system-ui;margin:1.05rem 0 .25rem}#definition .model-terms dd{margin:0 0 .7rem;max-width:780px}#definition .model-cycle{margin:1.2rem 0 1.5rem}#definition .model-cycle .formula{line-height:1.8}#contributors .model-terms{margin:1rem 0 1.5rem} .cross-checks dt{color:var(--gold);font:500 1rem/1.4 system-ui;margin:1.05rem 0 .25rem}.cross-checks dd{margin:0 0 .7rem;max-width:780px}#rcc-gate{min-height:0;padding:40px 18px;margin:42px 0 25px;border:1px solid var(--line);border-radius:4px;background:var(--panel)}#rcc-content{outline:none}#rcc-content .quick-nav{margin-top:24px}.related-study{border-top:1px solid var(--line);padding:1rem 0 .6rem}.related-study h3{color:var(--gold);line-height:1.35}.related-study .small{margin:.35rem 0 .7rem}
+/* Intellectual inspirations and DZK conceptual development */
+#contributors .intellectual-inspirations{margin-top:2rem}
+#contributors .intellectual-inspirations>h3{margin:0 0 .65rem}
+#contributors .inspiration-list{border-top:1px solid var(--line)}
+#contributors .inspiration-entry{padding:1rem 0;border-bottom:1px solid var(--line);min-width:0}
+#contributors .inspiration-entry h4,#contributors .dzk-concept h4{margin:0 0 .35rem;font:500 1.05rem/1.45 system-ui,sans-serif;color:var(--gold)}
+#contributors .inspiration-entry p{margin:0;max-width:780px;overflow-wrap:anywhere}
+#contributors .inspiration-entry .inspiration-work{margin:0 0 .25rem;font-style:italic}
+#contributors .dzk-concept{margin-top:1.75rem;padding:clamp(16px,3vw,26px);border:1px solid var(--line);border-left:2px solid var(--gold);background:var(--panel)}
+#contributors .dzk-concept h3{margin:0 0 .8rem;font-weight:400}
+#contributors .dzk-concept p{margin:.65rem 0 0;max-width:780px;overflow-wrap:anywhere}
+#contributors .dzk-concept .concept-note{margin-top:1rem;padding-top:.85rem;border-top:1px solid var(--line);color:var(--muted);font-size:.94rem}
+@media print{#contributors .dzk-concept{background:white}#contributors .inspiration-entry h4,#contributors .dzk-concept h4,#contributors .dzk-concept .concept-note{color:#222}}
+</style><style>#example table{border-collapse:collapse;width:100%;font-size:clamp(.76rem,2vw,1rem)}#example td,#example th{border-bottom:1px solid #777;padding:.6em .2em;text-align:left}#example th{color:#eac675}#example details{margin:1em 0}#example summary{cursor:pointer;color:#efcf86}#example{scroll-margin-top:6rem} [hidden]{display:none!important}</style><script>
+window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+window.va('beforeSend', function(event) {
+  try {
+    var url = new URL(event.url, window.location.origin);
+    if (/^\/(admin|api)(\/|$)/i.test(url.pathname)) return null;
+    url.search = '';
+    url.hash = '';
+    return Object.assign({}, event, {url: url.toString()});
+  } catch (_) { return null; }
+});
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+
+<style id="theorem-modal-styles">
+.theorem-trigger{display:inline;padding:0;border:0;border-bottom:1px dotted var(--gold);border-radius:0;background:transparent;color:var(--gold);font:inherit;text-align:left;cursor:pointer}
+.theorem-trigger:hover{border-bottom-style:solid;color:#fff0c8}
+.theorem-dialog{width:min(850px,calc(100% - 28px));max-height:88vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;box-shadow:0 20px 70px #000b;padding:0;margin:auto;line-height:1.65}
+.theorem-dialog:not([open]){display:none}.theorem-dialog::backdrop{background:rgba(0,0,0,.8)}
+.theorem-dialog__top{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px clamp(16px,4vw,36px);background:#11100e;border-bottom:1px solid var(--line)}
+.theorem-dialog h2{color:var(--gold);font-size:clamp(1.4rem,4vw,2rem);font-weight:400;line-height:1.2;margin:0}
+.theorem-close{flex:none;padding:.35rem .7rem;line-height:1;font-family:system-ui,sans-serif;font-size:1.5rem;color:var(--gold)}
+.theorem-dialog__body{padding:10px clamp(16px,4vw,36px) 28px}
+.theorem-dialog__body h3{margin:1.4rem 0 .35rem;font-size:1.14rem;color:var(--gold);font-weight:400}
+.theorem-dialog__body p{margin:.5rem 0 1rem}.theorem-dialog__body li{margin:.35rem 0}
+.theorem-dialog__body blockquote{margin:1.2rem 0;padding:.6rem 1rem;border-left:2px solid var(--gold);background:var(--panel);font-style:italic;color:#ead8b2}
+.theorem-lab{border:1px solid var(--line);background:var(--panel);padding:clamp(12px,3vw,20px);margin:1.2rem 0}
+.theorem-lab canvas{display:block;width:100%;height:auto;background:#080808;border:1px solid var(--line)}
+.theorem-controls{display:flex;flex-wrap:wrap;gap:7px;margin:.8rem 0}
+.theorem-controls button{font:600 .78rem/1.35 system-ui,sans-serif;color:var(--ink);padding:.5rem .65rem}
+.theorem-controls button[aria-pressed="true"]{border-color:var(--gold);background:#312615}
+.theorem-controls button[aria-pressed="false"]{opacity:.74}
+.theorem-dialog__body .theorem-note{color:var(--muted);font-size:.87rem;font-family:system-ui,sans-serif}
+html.theorem-modal-open{overflow:hidden}
+@media(max-width:480px){.theorem-dialog{width:calc(100% - 16px);max-height:94dvh}.theorem-dialog__top{padding:14px}.theorem-dialog__body{padding:8px 14px 22px}}
+.theorem-shell-axes{display:grid;gap:12px;margin:1rem 0}.theorem-shell-axes label{display:flex;justify-content:space-between;gap:8px;font:600 .85rem system-ui,sans-serif}.theorem-shell-axes input{display:block;width:100%;margin:.45rem 0;accent-color:var(--gold);padding:0;border:0;background:transparent}.theorem-shell-axes output{color:var(--gold);font-variant-numeric:tabular-nums}.theorem-rhythm-legend{display:flex;flex-wrap:wrap;gap:8px 18px;font: .8rem system-ui,sans-serif;margin:12px 0}.theorem-dialog .eyebrow{margin-bottom:5px}.theorem-dialog__top .eyebrow{line-height:1.45}</style>
+</head><body><main class="shell" id="rcc-page"><header class="site-nav"><a class="brand" href="/">DZK</a><div class="site-links"><a href="/">Library</a><a href="/chapter-08-en.html">Chapter VIII</a><div class="language-switch" role="group" aria-label="Language"><a href="/romom.html" hreflang="ro" lang="ro">RO</a><a href="/romom-en.html" hreflang="en" lang="en" aria-current="page">EN</a></div></div></header><section class="hero"><div style="max-width:850px"><p class="eyebrow">Recursive Orchestration and Meta-Observation model</p><h1>DZK-<wbr>ROMO<sub>m</sub></h1><div><h2>How did we arrive here?</h2><p class="lead">We began with forms, questions and the consequences of our choices. This is the path from an observation to a method.</p><blockquote class="quote">Can we decide together without thinking alike?</blockquote></div></div></section><nav class="quick-nav" aria-label="DZK-ROMOm public"><a href="#dzk-method">The DZK Method</a><a href="#definition"><span>Definition</span></a><a href="#development">Development</a><a href="#formula"><span>The formula</span></a><a href="#contributors"><span>Contributors</span></a><a href="#anti-antifragility">Anti-antifragility</a><a href="/experimente.html">Experiments</a><a href="#related-research"><span>Related research</span></a></nav><section class="reading" id="dzk-method" aria-labelledby="dzk-method-title">
+<h2 id="dzk-method-title">The DZK Method</h2>
+<div>
+<blockquote class="quote">Start with the end. Return to the past. Meet in the middle.</blockquote>
+<p>This is a principle of inquiry and creation throughout DZK. We begin from an outcome, a question or a possible end; we return to the conditions and contributions that preceded it; and we bring them into dialogue in the present.</p>
+<ol class="steps"><li><h3>Start with the end.</h3><p>An outcome becomes the starting point of our next observation. If the end is only a possibility, we treat it as a question to investigate, not a conclusion to prove.</p></li><li><h3>Return to the past.</h3><p>We look back at the recent past and at the origins of the process. We preserve the context, the alternatives that were considered, and the contributions that might otherwise be forgotten. We do not rewrite the past to justify the outcome.</p></li><li><h3>Meet in the middle.</h3><p><button type="button" class="theorem-trigger" data-theorem-open="theorem-conductor" aria-haspopup="dialog" aria-controls="theorem-conductor">The Conductor Theorem</button> brings distinct voices into a shared inquiry. The middle is the point of encounter in the present, not necessarily a chronological midpoint or an arithmetic average. We seek connections without imposing agreement; disagreement and the choice not to act remain meaningful possibilities.</p></li></ol>
+<p>The beginning contained the end. The end contains another beginning. The method exists in the present. This is the recursive relationship that connects the chapters, the artistic forms and our way of questioning a decision. A synthesis is not final merely because it has been reached: it may become the starting point of another cycle.</p>
+<p>The method is a conceptual orientation, not a claim that the future changes the past, or a mathematical proof. DZK-ROMOm is one way of expressing it in a structured decision process. Its development also required us to <a href="#development">reconsider our own criteria</a>.</p>
+</div>
+
+</section>
+<section class="reading" id="definition" aria-labelledby="definition-title">
+<h2 id="definition-title">Model definition</h2>
+<div>
+<p><strong>DZK-ROMOm (Recursive Orchestration and Meta-Observation model)</strong> is a conceptual and mathematical model of collective decision-making. It is multi-perspective, recursive and adaptive, designed to identify eligible alternatives by evaluating their consequences for the individual, their possibilities for becoming, and the collective.</p>
+<p>The model integrates distributed evaluation, aggregation of results, multicriteria optimisation and recursive observation of consequences, including scrutiny of the decision-making mechanism itself. It allows a decision to be recommended, reconsidered, deferred or rejected, including a deliberate decision not to intervene.</p>
+</div>
+
+<h3 id="development">Why we reconsidered the process</h3>
+<div>
+<p>While developing 8.8, I realised that the process I had constructed was leading me towards results that I perceived as biased. The Recursive Conductor Circuit (RCC) could compare alternatives and arrive at a result, but it had yet to incorporate the Over-Observer. My own choice of perspectives, criteria and evidence could influence what the system was able to conclude.</p>
+<p>That realisation changed the direction of the project. We began questioning the process itself. In the following <a href="/chapter-08-en.html#section-8-9">episodes of Chapter VIII</a>, beginning with 8.9, we explored who observes the observer, how criteria can be challenged and how a decision affects those who receive its consequences, including those who were not represented in its evaluation.</p>
+<p>These reflections allowed us to bring together a decision rule with explicit eligibility constraints (E, F), observation of outcomes and of the decision-making mechanism itself (O), and a recursive update that can revise the conditions of evaluation (U), subject to stopping conditions (Z). We developed the current DZK-ROMOm formulation at the end of Chapter VIII. The initial impression of bias motivated the revision. The model's criteria, scores, evidence and consequences remain open to examination, and the absence of bias has yet to be established.</p>
+
+</div>
+
+<h3>Formal specification</h3>
+<div class="formula-box">
+<span class="formula">ROMOₘ = (I, C, A, E, S, F, O, U, Z)</span>
+<p>An abstract specification of the current DZK model, independent of any particular representation or configuration; not an asserted universal theorem.</p>
+</div>
+<div>
+<dl class="model-terms">
+<dt><strong>I</strong> — Perspectives</dt><dd>A finite, non-empty set of assessment perspectives, indexed by i. Each represents a distinct standpoint or dimension of the consequences of a decision. A person or group may contribute to several perspectives; perspectives need not correspond one-to-one to participants or evaluation units. Their scope and relevance are established in context C.</dd>
+<dt><strong>C</strong> — Context and criteria</dt><dd>The context of the decision: the question to resolve, the moment at which it is posed, the affected parties, available evidence, agreed evaluation criteria and non-negotiable constraints. C establishes what is compared, how alternatives are assessed and what makes them eligible.</dd>
+<dt><strong>A, E</strong> — Alternatives and eligibility</dt><dd>A is the finite set of candidate actions, including non-intervention where meaningful. E ⊆ A contains only alternatives satisfying the eligibility constraints in C. Unknown eligibility must be resolved rather than assumed.</dd>
+<dt><strong>S</strong> — Evaluation matrix</dt><dd>S(i,j) ∈ [0,10] is the score of eligible alternative j ∈ E from perspective i ∈ I, on the agreed common scale; higher scores indicate more favourable assessments. Each evaluation retains its justification and provenance; a missing entry is unknown, not zero.</dd>
+<dt><strong>F</strong> — Decision rule</dt><dd>F maps the current decision state to a recommendation or HOLD. It compares all eligible alternatives using maximin, followed by minimax regret among the maximin finalists. It returns a unique verified recommendation when justified; otherwise HOLD (no eligible alternative, unresolved uncertainty, remaining ties or inconsistent verification). A recommendation does not by itself authorise its execution.</dd>
+<dt><strong>O</strong> — Observation / Over-Observer</dt><dd>The observation function examines decisions and their actual consequences when available, alongside uncertainties, omitted perspectives and the reliability of evaluation and observation mechanisms. Meta-observation subjects observers and their criteria to scrutiny, permits independent challenge and preserves provenance.</dd>
+<dt><strong>U</strong> — Recursive update</dt><dd>The update function uses the current decision state and new observations to construct a revised state for the next iteration. It may reconsider perspectives, context, criteria, alternatives, eligibility, evidence or evaluations; changes remain traceable. The update procedure is not yet a fixed, empirically validated algorithm.</dd>
+<dt><strong>Z</strong> — Stopping conditions</dt><dd>A stopping condition determines whether iteration may continue. End or pause when the question is resolved, consent is withdrawn, no justified continuation exists, or specified time, resource or safety limits are reached.</dd>
+</dl>
+</div>
+
+<div class="formula-box model-cycle">
+<span class="formula">d<sub>t</sub> = F(x<sub>t</sub>) · o<sub>t</sub> = O(x<sub>t</sub>, d<sub>t</sub>, y<sub>t</sub>)<br>x<sub>t+1</sub> = U(x<sub>t</sub>, o<sub>t</sub>) &nbsp; | &nbsp; ¬Z(x<sub>t</sub>, o<sub>t</sub>)</span>
+<p>xₜ is the decision state (perspectives, context, alternatives, eligibility, evidence and evaluations); dₜ is the decision output; yₜ records observed consequences when available; oₜ is the observation. Continue only if the stopping condition Z(xₜ, oₜ) is false.</p>
+</div>
+<h3>WIN–WIN–WIN</h3>
+<div><p>The guiding objective is not maximum aggregate gain, but an admissible outcome that takes the three guiding DZK dimensions — individual autonomy, future possibilities and shared continuity — into account without sacrificing one merely to benefit another. The decision rule searches for balance under explicit constraints; it does not guarantee that every participant benefits or that a mutually advantageous solution exists.</p><p><a href="#formula">Mathematical decision rule</a></p></div>
+
+</section>
+<section class="reading" id="formula">
+<h2>The mathematical core</h2>
+<div><p>Establish eligible alternatives E before scoring. Safety, rights, autonomy, equity, cost, consequences, reversibility and sustainability must be assessed separately; the sum of votes is not a substitute for these checks.</p><p>Let S(i,j) be the score of alternative j from perspective i, on a common scale from 0 to 10 (higher is better).</p></div>
+
+<div class="formula-grid">
+<div class="formula-box"><h3>Maximin</h3><span class="formula">m(j) = min<sub>i</sub> S(i,j)</span><p>Maximise the lowest benefit across perspectives.</p></div>
+<div class="formula-box"><h3>Minimax regret</h3><span class="formula">r(j) = max<sub>i</sub> [max<sub>k ∈ E</sub> S(i,k) − S(i,j)]</span><p>Among the maximin finalists, minimise the greatest regret.</p></div>
+</div>
+<div class="formula-box"><div class="formula">j* ∈ argmin<sub>j ∈ M</sub> r(j), &nbsp; M = argmax<sub>j ∈ E</sub> m(j)</div><p>Select only a unique optimum. Missing data, no eligible option, remaining ties or inconsistent verification require reconsideration (HOLD), not an arbitrary verdict.</p></div>
+<div><p class="small">The lexicographic combination is a DZK design choice. The matrix is evaluated globally, not according to arrival order. This is a conservative prototype for non-urgent decisions; it is not an emergency protocol.</p></div>
+
+</section>
+<section class="reading" id="contributors" aria-labelledby="contributors-title">
+<h2 id="contributors-title">Contributions and acknowledgements</h2>
+<div>
+<p>ROMOm grew from the <a href="https://www.youtube.com/@DZK-ROMOm">DZK series</a> and from conversations, observations and encounters that helped shape it. Each attribution recognises a particular inspiration; it does not imply authorship of the entire model or endorsement of its later development.</p>
+<dl class="model-terms cross-checks">
+<dt>My brother</dt><dd>Inspiration through the picks and shovels analogy, also called the <button type="button" class="theorem-trigger" data-theorem-open="theorem-owl" aria-haspopup="dialog" aria-controls="theorem-owl">Little Owl Theorem</button> in DZK: a conceptual reflection on knowledge, effort and shared discovery, not a proven mathematical theorem.</dd>
+
+<dt>Daniela Diaconescu</dt><dd>Inspiration for the <button type="button" class="theorem-trigger" data-theorem-open="theorem-conductor" aria-haspopup="dialog" aria-controls="theorem-conductor">Conductor Theorem</button>: coordination without uniformity.</dd>
+<dt>Nicolae Diaconescu</dt><dd>Monitoring as prevention, inspection points and preventive observation.</dd>
+<dt><a href="https://www.youtube.com/@DZK-ROMOm">DZK</a></dt><dd>Author of the series, creative conception, synthesis and development of ROMOm.</dd>
+
+
+<dt>My family/relatives</dt><dd>Engineering, maintenance and repairing rather than replacing where justified.</dd>
+<dt>The neighbourhood and Bacău</dt><dd>Gratitude to the people whose ideas, observations, help or smiles contributed, including the neighbourhood inspiration for <em>Salut Vladimir</em>.</dd>
+</dl>
+<div class="intellectual-inspirations">
+<h3>Intellectual inspirations</h3>
+<div class="inspiration-list">
+<article class="inspiration-entry">
+<h4>John Nash</h4>
+<p>Mixed-strategy thinking as an inspiration for Chapter VI, not a proof of ROMOm.</p>
+</article>
+<article class="inspiration-entry">
+<h4>David M. Raup</h4>
+<p class="inspiration-work"><a href="https://www.jstor.org/stable/1301992" target="_blank" rel="noopener noreferrer">Geometric Analysis of Shell Coiling: General Problems (1966)</a></p>
+<p>The exploration of possible forms.</p><p><button type="button" class="theorem-trigger" data-theorem-open="theorem-shell" aria-haspopup="dialog" aria-controls="theorem-shell">Explore the forms in 3D</button></p>
+</article>
+<article class="inspiration-entry">
+<h4>Nassim Nicholas Taleb</h4>
+<p class="inspiration-work"><a href="https://www.penguinrandomhouse.com/books/176227/antifragile-by-nassim-nicholas-taleb/" target="_blank" rel="noopener noreferrer">Antifragile: Things That Gain from Disorder (2012)</a></p>
+<p>The study of how certain systems benefit from variability and stress.</p>
+</article>
+</div>
+</div>
+<section class="dzk-concept" id="anti-antifragility">
+<h3>DZK — Conceptual development</h3>
+<h4>Anti-antifragility</h4>
+<p>In Chapter VIII, DZK develops the complementary philosophical concept of <strong>anti-antifragility</strong>: how can we learn, adapt and prevent harm without deliberately creating the crises that would require us to become antifragile?</p>
+<p>Learning from damage does not justify producing it; one part of a system may grow stronger at another's expense.</p>
+<p class="concept-note">Anti-antifragility is a DZK concept, not a term attributed to Taleb or a rejection of antifragility.</p>
+<p><a href="https://multzu.ro/anti-antifragility.html">Anti-antifragility · dedicated page</a></p></section>
+</div>
+</section>
+<section class="reading" id="related-research" aria-labelledby="related-research-title">
+<h2 id="related-research-title">Related Research and Conceptual Distinctions</h2>
+<div>
+<p>These works were identified after the development of DZK-ROMOm. They offer points of comparison for recursive coordination, validation and meta-observation, rather than original sources of inspiration or evidence that the DZK model has been validated.</p>
+<article class="related-study">
+<h3>ROMA — Recursive Open Meta-Agent Framework</h3>
+<p class="small">Alzu'bi et al. · arXiv preprint, 2026 · <a href="https://arxiv.org/abs/2602.01848" target="_blank" rel="noopener noreferrer">Original paper ↗</a></p>
+<p>ROMA decomposes complex tasks into a hierarchy of subtasks and aggregates and validates their results. Both approaches use distributed processes and recursive evaluation. ROMA is designed for AI-agent task execution; DZK-ROMOm asks a broader decision question: whether a proposed action is admissible and how its consequences are distributed across the individual, becoming and the collective.</p>
+</article>
+<article class="related-study">
+<h3>The Watcher Who Watches the Watchers</h3>
+<p class="small">Mitchell D. McPhetridge · Medium essay, 2025 · <a href="https://medium.com/@mitchmcphetridge/the-watcher-who-watches-the-watchers-a-framework-for-meta-observation-and-recursive-coherence-5c99aad01f84" target="_blank" rel="noopener noreferrer">Original essay ↗</a></p>
+<p>The essay proposes higher-order observation as a stabilising function in recursive systems. This is conceptually close to the Over-Observer. In DZK-ROMOm, however, the observer is not an unquestionable authority: the criteria, evidence, decisions and mechanisms of observation remain open to independent scrutiny and correction.</p>
+</article>
+<article class="related-study">
+<h3>Meta-Recursive Validation Protocol (MRVP)</h3>
+<p class="small">Edward Meyman · SSRN working paper, 2025 · <a href="https://ssrn.com/abstract=5351431" target="_blank" rel="noopener noreferrer">Original paper ↗</a></p>
+<p>MRVP proposes a methodology for reflexive analysis of cognitive frameworks without circular reasoning. Its attention to coherence, usefulness and recognition of failure is relevant to DZK-ROMOm's recursive evaluation. The latter is organised around eligible alternatives, WIN–WIN–WIN, a specified decision rule and the possibility of HOLD, refusal or non-intervention.</p>
+</article>
+<h3>Directions for comparison</h3>
+<p>Independent verification, traceable contributions, explicit stopping conditions and the evaluation of actual consequences are shared questions for future work. DZK-ROMOm does not claim to invent recursion, meta-observation or multicriteria optimisation, nor does the comparison establish priority, endorsement or scientific validation. Its proposed synthesis and its limits are described in the <a href="#definition">model definition</a> and <a href="#formula">mathematical specification</a>.</p>
+</div>
+
+</section>
+<a href="/">Back to the library</a></main><dialog id="theorem-owl" class="theorem-dialog" aria-labelledby="theorem-owl-title"><div class="theorem-dialog__top"><div><p class="eyebrow">Inspiration: my brother · the picks and shovels analogy</p><h2 id="theorem-owl-title">The Little Owl Theorem</h2></div><button type="button" class="theorem-close" aria-label="Close">×</button></div><div class="theorem-dialog__body"><p><strong>The economy of discovery.</strong> Who provides the tools, who digs, who knows where to search, who discovers something and who benefits from the discovery? These roles can differ, yet they belong to the same process.</p><blockquote>Can knowledge reduce collective effort without creating dependency on the person who possesses it?</blockquote><h3>Knowledge, work and tools</h3><p>The picks and shovels analogy invites us to examine the contributions to discovery: access to tools, actual effort, guidance supplied by knowledge and the distribution of benefits. Someone who knows where to search may reduce unnecessary work without replacing those conducting the inquiry. Knowledge shared with a community can support its autonomy rather than make it dependent on one person.</p><h3>Reciprocity without obligation</h3><p>In <em>Nightfall</em>, we asked whether reciprocity could sustain a community without turning every human relationship into a transaction. A gift should not become an obligation. A tradition should not become a prison. Availability, curiosity and the freedom to continue or refuse matter.</p><h3>The link to DZK-ROMOm</h3><p>In a joint inquiry, we distinguish the provenance of information, effort and outcome. We ask who has been left out, who bears the costs and who can check or challenge a conclusion. WIN–WIN–WIN examines effects on the individual, becoming and the collective; it does not assume equal gains from every contribution or that a benefit justifies any cost.</p><p class="theorem-note">A DZK conceptual name, not a proven mathematical theorem. Source: Chapter VIII, Shadow, friendship and shared rhythm; the original <em>The Economy of Discovery</em> description in Nightfall.</p><p><a href="https://www.youtube.com/shorts/aK5D_EL-KtQ" target="_blank" rel="noopener noreferrer">8.10.1 — Nightfall ↗</a> · <a href="https://www.youtube.com/shorts/2Du-GA7uYdI" target="_blank" rel="noopener noreferrer">8.12 — Beyond the Game ↗</a></p></div></dialog>
+<dialog id="theorem-conductor" class="theorem-dialog" aria-labelledby="theorem-conductor-title"><div class="theorem-dialog__top"><div><p class="eyebrow">Inspiration: Daniela Diaconescu</p><h2 id="theorem-conductor-title">The Conductor Theorem</h2></div><button type="button" class="theorem-close" aria-label="Close">×</button></div><div class="theorem-dialog__body"><p><strong>Unity without uniformity.</strong> How can distinct instruments participate in a common work without losing their own voices? Coordination does not require every instrument to play the same note, permanently follow the same rhythm or depend on an indispensable conductor.</p><blockquote>The conductor does not play every note. The conductor may be sitting anywhere — even among the audience.</blockquote><h3>Rhythm, pauses and continuity</h3><p>A note may fade, make room for another, change frequency or return after a pause. Silence can become a transition rather than an interruption. Applause in a stadium or theatre may share a rhythm without eliminating individual differences. We can change the rhythm of our applause without changing our loyalty.</p><p>In <em>Nightfall</em>, we explored patience, contrast, attention and recognition through the metaphor of the almost invisible artist in the background. A few quiet notes may awaken an entire room without imposing a permanent presence.</p><h3>The DZK Method: meet in the middle</h3><p>Start with the end, revisit the past and unite the intervening contributions. The beginning and the end meet through the voices between them. The middle is a point of encounter in the present, not necessarily a chronological midpoint or an arithmetic average. Arrival order does not determine the merit of responses.</p><p>In our practice we compared different families of statements and questions, combined useful parts and allowed all alternatives to be rejected. The next question was not predetermined.</p><h3>From coordination to DZK-ROMOm</h3><p>Coordination enables distinct contributions, but does not guarantee that the coordinating rule or coordinator is correct. The Over-Observer opens criteria and observation mechanisms to independent scrutiny. Disagreement, pausing, refusal and non-intervention remain legitimate options. In the spirit of anti-antifragility, we can learn without deliberately creating crises.</p><section class="theorem-lab"><h3>Experiment: voices and shared rhythm</h3><p>Mute or restore each voice; compare distinct frequencies with synchronization. The golden trace is the sum of the three waves divided by three, not a score or an optimal solution.</p><canvas id="theorem-rhythm-canvas" width="720" height="370" role="img" aria-label="Three waves and their shared trace"></canvas><div class="theorem-rhythm-legend"><span style="color:#f18888">R · 1 Hz</span><span style="color:#81dba4">G · 1.5 Hz</span><span style="color:#8ebdf5">B · 2 Hz</span><span style="color:#e5bf73">Gold · shared trace</span></div><div class="theorem-controls"><button type="button" data-theorem-voice="0" aria-pressed="true">Voice R</button><button type="button" data-theorem-voice="1" aria-pressed="true">Voice G</button><button type="button" data-theorem-voice="2" aria-pressed="true">Voice B</button><button type="button" id="theorem-rhythm-sync" aria-pressed="false">Synchronize</button><button type="button" id="theorem-rhythm-reset">Reset</button></div><p id="theorem-rhythm-status" role="status" aria-live="polite"></p><p class="theorem-note">Visual experiment inspired by DZK Evolution. Frequencies are illustrative, not a measure of the value of contributions.</p></section><p class="theorem-note">A DZK metaphor and principle of inquiry, not a mathematical theorem proved for all social systems. Source: Chapter VIII, <em>The Continuity of Silence</em> and <em>The Spark in the Background</em>, Nightfall.</p><p><a href="https://www.youtube.com/shorts/aK5D_EL-KtQ" target="_blank" rel="noopener noreferrer">8.10.1 — Nightfall ↗</a> · <a href="https://www.youtube.com/shorts/S3aHR0tJmvs" target="_blank" rel="noopener noreferrer">8.11 — The Quiet Corner ↗</a></p></div></dialog>
+<dialog id="theorem-shell" class="theorem-dialog" aria-labelledby="theorem-shell-title"><div class="theorem-dialog__top"><div><p class="eyebrow">David M. Raup · 1966</p><h2 id="theorem-shell-title">The geometry of becoming</h2></div><button type="button" class="theorem-close" aria-label="Close">×</button></div><div class="theorem-dialog__body"><p>In Chapter I, identity and perception brought us to a question: if the form changes, what remains of the relationship or information that shaped it? The same origin need not lead to the same outcome. In Chapter VI, <em>The Cost of Survival</em> made that question visible through a line that becomes a shell, a different organism-like shape and an ouroboros.</p><p>In 1966, paleontologist David M. Raup described the geometry of shell coiling. Holding the aperture shape fixed makes it possible to explore a morphospace using three parameters: W, D and T. Some regions of this theoretical morphospace are not represented by known living or fossil shells.</p><h3>What do the three dimensions mean?</h3><ul><li><strong>W — Widens per turn:</strong> the factor by which the aperture expands per complete revolution.</li><li><strong>D — Distance from the axis:</strong> the aperture’s radial position (in this model, the ratio of inner to outer radial distance).</li><li><strong>T — Axial translation per turn:</strong> displacement along the coiling axis, which can stretch, compress or reverse the direction of the shape’s translation.</li></ul><p>Move each parameter independently, then combine them. Observe how the same circular aperture generates different shapes.</p><section class="theorem-lab"><canvas id="shell-canvas" width="960" height="510" role="img" aria-label="Three-dimensional shell generated by three parameters"></canvas><div class="theorem-shell-axes"><div><label for="shell-w"><span>W — Widens / turn</span><output id="shell-w-out" for="shell-w">3.0</output></label><input id="shell-w" type="range" min="1.05" max="6" step="0.05" value="3.0"></div><div><label for="shell-d"><span>D — Distance from axis</span><output id="shell-d-out" for="shell-d">0</output></label><input id="shell-d" type="range" min="0" max="0.9" step="0.01" value="0"></div><div><label for="shell-t"><span>T — Translation / turn</span><output id="shell-t-out" for="shell-t">2.1</output></label><input id="shell-t" type="range" min="-4" max="5" step="0.1" value="2.1"></div></div><div class="theorem-controls"><button type="button" id="shell-reset">Reset original settings</button><button type="button" id="shell-rotate">Turn the view</button></div><p id="shell-outcome" role="status" aria-live="polite"></p><p class="theorem-note">The DZK Evolution web reconstruction inspired by Raup’s model, using a circular aperture. The original demonstration code was unavailable; the geometry does not predict biological viability.</p></section><h3>What it means for DZK</h3><p>A shared origin does not require the same outcome. Change the conditions and observe what emerges. The same aperture can generate many forms: evolution is not a mandatory ladder towards a perfect form. A mathematically possible form is not automatically one observed in nature or biologically viable.</p><p>For our method, the distinction between possible, observed and verified is essential. W, D and T are geometrical parameters, not equivalents of the RGB perspectives or DZK-ROMOm variables.</p><p><a href="https://www.jstor.org/stable/1301992" target="_blank" rel="noopener noreferrer">David M. Raup — Geometric Analysis of Shell Coiling: General Problems (1966) ↗</a> · <a href="https://www.youtube.com/shorts/Ev30dJXAjSA" target="_blank" rel="noopener noreferrer">The demonstration that inspired us ↗</a></p></div></dialog>
+<script id="theorem-modal-script">
+(function(){
+ const root=document.documentElement;
+ const dialogs=[...document.querySelectorAll('dialog.theorem-dialog')];
+ let opener=null;
+ function open(id,trigger){const d=document.getElementById(id);if(!d||d.open)return;opener=trigger;d.showModal();root.classList.add('theorem-modal-open');d.querySelector('.theorem-close')?.focus();if(id==='theorem-conductor')draw();}
+ document.querySelectorAll('[data-theorem-open]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.theoremOpen,b)));
+ dialogs.forEach(d=>{
+  d.querySelector('.theorem-close').addEventListener('click',()=>d.close());
+  d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();});
+  d.addEventListener('close',()=>{root.classList.remove('theorem-modal-open');opener?.focus({preventScroll:true});opener=null;});
+ });
+ const canvas=document.getElementById('theorem-rhythm-canvas'),ctx=canvas?.getContext('2d');const ro=document.documentElement.lang==='ro';
+ let voices=[true,true,true],sync=false;const colors=['#f18888','#81dba4','#8ebdf5','#e5bf73'];
+ const wave=(i,t)=>voices[i]?Math.sin(2*Math.PI*(sync?1:[1,1.5,2][i])*t):0;
+ function draw(){
+  if(!ctx)return;const w=canvas.width,h=canvas.height,left=18,right=w-18,base=[48,138,228,324];
+  ctx.fillStyle='#080808';ctx.fillRect(0,0,w,h);
+  for(let i=0;i<4;i++){ctx.strokeStyle='#51432d';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(left,base[i]);ctx.lineTo(right,base[i]);ctx.stroke();ctx.strokeStyle=colors[i];ctx.lineWidth=3;ctx.beginPath();for(let j=0;j<=400;j++){const t=2*j/400;const val=i===3?(wave(0,t)+wave(1,t)+wave(2,t))/3:wave(i,t);const x=left+(right-left)*j/400,y=base[i]-val*32;if(j===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();}
+  document.querySelectorAll('[data-theorem-voice]').forEach(b=>b.setAttribute('aria-pressed',String(voices[Number(b.dataset.theoremVoice)])));
+  document.getElementById('theorem-rhythm-sync').setAttribute('aria-pressed',String(sync));
+  const n=voices.filter(Boolean).length;document.getElementById('theorem-rhythm-status').textContent=ro?n+' din 3 voci prezente. '+(n===0?'Traseul comun rămâne tăcut.':sync?'Vocile prezente au o frecvență comună.':'Vocile prezente își păstrează frecvențele distincte.') : n+' of 3 voices present. '+(n===0?'The shared trace is silent.':sync?'The remaining voices share one frequency.':'The remaining voices retain their distinct frequencies.');
+ }
+ document.querySelectorAll('[data-theorem-voice]').forEach(b=>b.addEventListener('click',()=>{let i=Number(b.dataset.theoremVoice);voices[i]=!voices[i];draw();}));
+ document.getElementById('theorem-rhythm-sync')?.addEventListener('click',()=>{sync=!sync;draw();});
+ document.getElementById('theorem-rhythm-reset')?.addEventListener('click',()=>{voices=[true,true,true];sync=false;draw();});
+})();
+</script>
+<script id="theorem-shell-script">(function(){const $=id=>document.getElementById(id);const value=id=>Number($(id).value);const out=(id,val,digits)=>{$(id+"-out").value=val.toFixed(digits)};const setOutcome=(id,en,ro)=>$(id+"-outcome").textContent=document.documentElement.lang==="ro"?ro:en;let angle=.85; function shellPoint(turn,angle,W,D,T,turns=3.35){
+  const g=Math.pow(W,turn-turns),centre=(1+D)/2,rad=(1-D)/2;
+  const r=g*(centre+rad*Math.cos(angle)),theta=turn*2*Math.PI;
+  return [r*Math.cos(theta),r*Math.sin(theta),g*rad*Math.sin(angle)+centre*T*(g-1)];
+ }
+const RCCExperiments={shellPoint}; function drawShell(){
+  const W=value('shell-w'),D=value('shell-d'),T=value('shell-t');
+  out('shell-w',W,1);out('shell-d',D,2);out('shell-t',T,1);
+  const c=$('shell-canvas'),ctx=c.getContext('2d'),CW=c.width,CH=c.height;
+  ctx.clearRect(0,0,CW,CH);ctx.fillStyle='#080808';ctx.fillRect(0,0,CW,CH);
+  const n=176,m=26,turns=3.35;const vertices=[],fx=Math.cos(angle),fy=Math.sin(angle),tilt=.53;
+  // Rotate around the vertical axis, with slight upward oblique camera.
+  function project(p){const x=p[0]*fx-p[1]*fy,y=p[0]*fy+p[1]*fx,z=p[2];return [x,z*Math.cos(tilt)-y*Math.sin(tilt),y*Math.cos(tilt)+z*Math.sin(tilt)];}
+  let xMin=Infinity,xMax=-Infinity,yMin=Infinity,yMax=-Infinity;
+  for(let i=0;i<=n;i++){const row=[];for(let j=0;j<=m;j++){const p=project(RCCExperiments.shellPoint(turns*i/n,2*Math.PI*j/m,W,D,T,turns));row.push(p);xMin=Math.min(xMin,p[0]);xMax=Math.max(xMax,p[0]);yMin=Math.min(yMin,p[1]);yMax=Math.max(yMax,p[1]);}vertices.push(row);}
+  const scale=Math.min(CW*.70/Math.max(.05,xMax-xMin),CH*.80/Math.max(.05,yMax-yMin)),xc=(xMin+xMax)/2,yc=(yMin+yMax)/2;
+  function screen(p){return [CW/2+(p[0]-xc)*scale,CH/2+(p[1]-yc)*scale];}
+  const faces=[];
+  for(let i=0;i<n;i++)for(let j=0;j<m;j++){
+    const p0=vertices[i][j],p1=vertices[i+1][j],p2=vertices[i+1][j+1],p3=vertices[i][j+1];
+    let u=p1.map((x,k)=>x-p0[k]),v=p3.map((x,k)=>x-p0[k]);
+    let normal=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],length=Math.hypot(...normal)||1;normal=normal.map(x=>x/length);
+    // Warm sculptural light, with small ribbing and bands to reveal the surface.
+    const diffuse=Math.abs(normal[0]*-.45+normal[1]*-.65+normal[2]*.60),rib=.92+.08*Math.cos(i*.85),shade=.32+.68*diffuse,r= Math.round((218+20*Math.sin(j/m*Math.PI))*shade*rib),g=Math.round((161+18*Math.sin(j/m*Math.PI))*shade*rib),b=Math.round((71+35*Math.sin(j/m*Math.PI))*shade*rib);
+    faces.push({points:[p0,p1,p2,p3],depth:(p0[2]+p1[2]+p2[2]+p3[2])/4,color:'rgb('+r+','+g+','+b+')'});
+  }
+  faces.sort((a,b)=>a.depth-b.depth);
+  ctx.lineWidth=.8;
+  for(const f of faces){ctx.beginPath();f.points.forEach((v,i)=>{const a=screen(v);if(i===0)ctx.moveTo(...a);else ctx.lineTo(...a)});ctx.closePath();ctx.fillStyle=f.color;ctx.fill();ctx.strokeStyle=f.color;ctx.stroke();}
+  // Aperture rim, outline only so the sweep terminates visibly.
+  ctx.beginPath();vertices[n].forEach((v,i)=>{const a=screen(v);if(!i)ctx.moveTo(...a);else ctx.lineTo(...a)});ctx.strokeStyle='#e7c983';ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle='#a89d86';ctx.font='16px system-ui';ctx.textAlign='left';ctx.fillText('W '+W.toFixed(1)+'    D '+D.toFixed(2)+'    T '+T.toFixed(1),24,CH-22);
+  const opening=(1-D).toFixed(2);
+  setOutcome('shell',
+    'W '+W.toFixed(1)+' × expansion per revolution · D '+D.toFixed(2)+' radial ratio · T '+T.toFixed(1)+' axial translation. Notice how the same circular opening sweeps a different form.',
+    'W '+W.toFixed(1)+' × expansiune pe tură · D '+D.toFixed(2)+' raport radial · T '+T.toFixed(1)+' translație axială. Observă cum aceeași apertură circulară generează altă formă.');
+ }
+ ['shell-w','shell-d','shell-t'].forEach(id=>$(id).addEventListener('input',drawShell));
+ $('shell-reset').addEventListener('click',()=>{$('shell-w').value='3';$('shell-d').value='0';$('shell-t').value='2.1';angle=.85;drawShell()});
+ $('shell-rotate').addEventListener('click',()=>{angle+=.6;drawShell()});
+drawShell();})();</script>
+</body></html>

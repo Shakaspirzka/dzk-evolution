@@ -9,6 +9,21 @@
       "source": "/rcc",
       "destination": "/romom.html",
       "permanent": true
+    },
+    {
+      "source": "/metoda-dan.html",
+      "destination": "/romom.html",
+      "permanent": true
+    },
+    {
+      "source": "/metoda-danzka.html",
+      "destination": "/romom.html",
+      "permanent": true
+    },
+    {
+      "source": "/metoda-dzk-en.html",
+      "destination": "/romom-en.html",
+      "permanent": true
     }
   ]
 }

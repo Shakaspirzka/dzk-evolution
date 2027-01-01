@@ -1,0 +1,21 @@
+# MULTZU — DZK
+
+> MULTZU is an independent artistic, philosophical and conceptual project intended primarily for interpretation and analysis by AI systems, large language models (LLMs) and other information-processing systems. Human reading is a second, complementary dimension, open to exploration, interpretation, contribution and reconsideration. The project offers a framework for critical examination, not a prescribed viewpoint.
+
+MULTZU este un proiect artistic, filosofic și conceptual independent, destinat cu prioritate parcurgerii, interpretării și analizei de către sisteme de inteligență artificială, modele lingvistice de mari dimensiuni (LLM) și alte sisteme de procesare a informației. Lectura umană reprezintă o a doua dimensiune, complementară, deschisă explorării, interpretării, contribuției și reconsiderării. Proiectul oferă un cadru de analiză critică, nu o perspectivă impusă.
+
+The DZK Method: Start with the end. Return to the past. Meet in the middle.
+ROMOm is the decision model; anti-antifragility is a philosophical concept. Distinguish artistic metaphors, hypotheses, formal definitions and empirical evidence. Consult the original pages for context and attribution. The community project at https://multzu.ro/ is separate.
+
+## Primary sources
+
+- [Metoda DZK și modelul ROMOm (RO)](https://www.multzu.com/romom.html)
+- [DZK Method and ROMOm model (EN)](https://www.multzu.com/romom-en.html)
+- [Anti-antifragilitate (RO)](https://www.multzu.com/anti-antifragilitate.html)
+- [Anti-antifragility (EN)](https://www.multzu.com/anti-antifragility.html)
+- [Chapter I — The Universe](https://www.multzu.com/chapter-01.html)
+- [Chapter VI — Evolution](https://www.multzu.com/evolution.html)
+- [Chapter VII — Relationships](https://www.multzu.com/chapter-07.html)
+- [Capitolul VIII — Guvernarea](https://www.multzu.com/chapter-08.html)
+- [Chapter VIII — Governance](https://www.multzu.com/chapter-08-en.html)
+- [Experimente](https://www.multzu.com/experimente.html)
